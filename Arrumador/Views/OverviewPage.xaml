@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Arrumador.Views.OverviewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:Arrumador.Models"
+    NavigationCacheMode="Required">
+
+    <ScrollViewer>
+        <StackPanel Padding="32,20,32,32" Spacing="16">
+
+            <!-- Cabeçalho -->
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Visão geral" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock x:Name="SubtitleText" Style="{StaticResource SecondaryTextStyle}"
+                               Text="Veja o que está ocupando espaço na pasta." />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="12">
+                    <ProgressRing x:Name="Busy" IsActive="False" Width="20" Height="20" />
+                    <Button x:Name="AnalyzeButton" Style="{StaticResource AccentButtonStyle}" Click="Analyze_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE72C;" FontSize="14" />
+                            <TextBlock Text="Analisar novamente" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel x:Name="ResultsPanel" Spacing="16" Visibility="Collapsed">
+
+                <!-- Cartões de resumo -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Arquivos" Style="{StaticResource SecondaryTextStyle}" />
+                            <TextBlock x:Name="TotalFilesText" Style="{StaticResource CardValueStyle}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Espaço ocupado" Style="{StaticResource SecondaryTextStyle}" />
+                            <TextBlock x:Name="TotalSizeText" Style="{StaticResource CardValueStyle}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock x:Name="OldLabel" Text="Antigos" Style="{StaticResource SecondaryTextStyle}" />
+                            <TextBlock x:Name="OldText" Style="{StaticResource CardValueStyle}" />
+                            <TextBlock x:Name="OldSizeText" Style="{StaticResource SecondaryTextStyle}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Duplicados" Style="{StaticResource SecondaryTextStyle}" />
+                            <TextBlock x:Name="DupText" Style="{StaticResource CardValueStyle}" />
+                            <TextBlock x:Name="DupSizeText" Style="{StaticResource SecondaryTextStyle}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Espaço por tipo -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Espaço por tipo de arquivo" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <ItemsControl x:Name="CategoryList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:CategoryItem">
+                                    <Grid ColumnSpacing="12" Padding="0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="28" />
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="200" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="{x:Bind Glyph}" Foreground="{x:Bind Brush}" FontSize="16" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Name}" VerticalAlignment="Center" />
+                                        <ProgressBar Grid.Column="2" Value="{x:Bind Percent}" Maximum="100"
+                                                     Foreground="{x:Bind Brush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{x:Bind Details}" HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Maiores arquivos e duplicados -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Style="{StaticResource CardStyle}" VerticalAlignment="Top">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Maiores arquivos" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <ItemsControl x:Name="LargestList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:FileEntry">
+                                        <Grid ColumnSpacing="12" Padding="0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{x:Bind Details}" Style="{StaticResource SecondaryTextStyle}" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{x:Bind SizeText}" VerticalAlignment="Center" />
+                                            <Button Grid.Column="2" Click="ShowInFolder_Click" Padding="6"
+                                                    ToolTipService.ToolTip="Mostrar no Explorador">
+                                                <FontIcon Glyph="&#xE8A7;" FontSize="12" />
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource CardStyle}" VerticalAlignment="Top">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Arquivos duplicados" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock x:Name="NoDupText" Text="Nenhum duplicado encontrado. 🎉" Style="{StaticResource SecondaryTextStyle}" Visibility="Collapsed" />
+                            <ItemsControl x:Name="DupList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:DuplicateGroup">
+                                        <StackPanel Padding="0,6" Spacing="2">
+                                            <TextBlock Text="{x:Bind Title}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{x:Bind Details}" Foreground="{ThemeResource SystemFillColorCautionBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                            <TextBlock Text="{x:Bind FilesText}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

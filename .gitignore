@@ -1,0 +1,19 @@
+# Visual Studio / build
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Pacotes MSIX e artefatos de publicação
+AppPackages/
+BundleArtifacts/
+Publicar/
+*.msix
+*.msixbundle
+*.msixupload
+*.appxupload
+*.pfx
+
+# Associação com a conta da Microsoft Store (fica só no repositório privado)
+Package.StoreAssociation.xml

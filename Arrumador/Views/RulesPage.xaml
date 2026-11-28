@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Arrumador.Views.RulesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:Arrumador.Models"
+    NavigationCacheMode="Required">
+
+    <Grid Padding="32,20,32,24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <StackPanel>
+                <TextBlock Text="Regras" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                           Text="A primeira regra ativa que combinar com o arquivo é aplicada. Arraste para mudar a prioridade." />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="8">
+                <Button Click="Restore_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE81C;" FontSize="14" />
+                        <TextBlock Text="Adicionar modelos" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource AccentButtonStyle}" Click="New_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE710;" FontSize="14" />
+                        <TextBlock Text="Nova regra" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="4">
+            <Grid>
+                <ListView x:Name="RulesList"
+                          SelectionMode="None"
+                          CanDragItems="True"
+                          CanReorderItems="True"
+                          AllowDrop="True"
+                          DragItemsCompleted="RulesList_DragItemsCompleted"
+                          ItemContainerStyle="{StaticResource StretchListViewItemStyle}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Rule">
+                            <Grid ColumnSpacing="12" Padding="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <FontIcon Glyph="&#xE76F;" FontSize="14" Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                          ToolTipService.ToolTip="Arraste para reordenar" />
+                                <FontIcon Grid.Column="1" Glyph="{x:Bind ActionGlyph}" FontSize="18"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{x:Bind Summary}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="3" IsOn="{x:Bind Enabled}" Toggled="Toggle_Toggled"
+                                              OnContent="Ativa" OffContent="Pausada" MinWidth="0" VerticalAlignment="Center" />
+                                <Button Grid.Column="4" Click="Edit_Click" ToolTipService.ToolTip="Editar" VerticalAlignment="Center">
+                                    <FontIcon Glyph="&#xE70F;" FontSize="14" />
+                                </Button>
+                                <Button Grid.Column="5" Click="Delete_Click" ToolTipService.ToolTip="Excluir regra" VerticalAlignment="Center">
+                                    <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                </Button>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <StackPanel x:Name="EmptyPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" Visibility="Collapsed">
+                    <FontIcon Glyph="&#xE71C;" FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="Nenhuma regra ainda" Style="{StaticResource BodyStrongTextBlockStyle}" HorizontalAlignment="Center" />
+                    <TextBlock Text="Crie uma regra ou adicione os modelos prontos." Style="{StaticResource SecondaryTextStyle}" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

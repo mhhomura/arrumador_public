@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "Arrumador (Package)": {
+      "commandName": "MsixPackage"
+    }
+  }
+}
